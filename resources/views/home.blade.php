@@ -61,7 +61,7 @@
   </div>
 </section>
 
-<section id="about" class="section">
+<section id="about" class="section alt">
   <div class="container about-grid">
     <div class="about-image">
       <img src="{{ $resolveImage($settings->about_image, 'images/about.jpg') }}" alt="About {{ $settings->company_name }}">
@@ -104,7 +104,7 @@
   </div>
 </section>
 
-<section id="products" class="section alt">
+<section id="products" class="section">
   <div class="container">
     <div class="section-head">
       <div class="kicker">Product Portfolio</div>
@@ -173,7 +173,7 @@
   </div>
 </section>
 
-<section id="solutions" class="section">
+<section id="solutions" class="section alt">
   <div class="container">
     <div class="section-head">
       <div class="kicker">Interior Solutions</div>
@@ -183,16 +183,16 @@
     @if($services->isNotEmpty())
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 36px;">
         @foreach($services as $service)
-          <div style="padding: 24px; border: 1px solid var(--navy-border); border-radius: 20px; background: var(--navy-surface); box-shadow: 0 4px 20px rgba(0,0,0,.25);">
-            <div style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, rgba(245,163,55,.18), rgba(210,47,73,.15)); color: var(--amber-light); border: 1px solid rgba(237,156,57,.25); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+          <div class="service-card">
+            <div class="service-icon">
               @if($service->icon && str_starts_with($service->icon, 'heroicon-'))
                 <x-dynamic-component :component="$service->icon" style="width: 24px; height: 24px;" />
               @else
                 <svg style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
               @endif
             </div>
-            <h3 style="margin: 0 0 8px; color: #fff; font-size: 18px; font-weight: 750;">{{ $service->title }}</h3>
-            <p style="margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55;">{{ $service->description }}</p>
+            <h3 class="service-title">{{ $service->title }}</h3>
+            <p class="service-desc">{{ $service->description }}</p>
           </div>
         @endforeach
       </div>
@@ -212,7 +212,7 @@
   </div>
 </section>
 
-<section id="process" class="section alt">
+<section id="process" class="section">
   <div class="container">
     <div class="section-head">
       <div class="kicker">{{ $settings->process_kicker ?? 'How We Work' }}</div>
@@ -240,7 +240,7 @@
 </section>
 
 <!-- Meet the Team Section -->
-<section id="team" class="section">
+<section id="team" class="section alt">
   <div class="container">
     <div class="section-head">
       <div class="kicker">{{ $settings->team_kicker ?? 'Leadership & Partners' }}</div>

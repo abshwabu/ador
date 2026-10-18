@@ -6,7 +6,6 @@ use App\Models\GalleryItem;
 use App\Models\ProcessStep;
 use App\Models\Product;
 use App\Models\Service;
-use App\Models\Setting;
 use App\Models\TeamMember;
 use Database\Seeders\ContentSeeder;
 use Database\Seeders\SettingSeeder;
@@ -182,5 +181,64 @@ class HomeTest extends TestCase
         $response->assertSee('Adorn Trading PLC');
         $response->assertDontSee('MIRADEN', false);
         $response->assertDontSee('Foshan', false);
+    }
+
+    public function test_homepage_sections_alternate_navy_and_white_order(): void
+    {
+        $this->seed(SettingSeeder::class);
+        $this->seed(ContentSeeder::class);
+
+        $response = $this->get('/');
+        $response->assertSuccessful();
+
+        $content = $response->getContent();
+
+        // Check the exact order of section opening tags
+        preg_match_all('/<section[^>]*>/i', $content, $matches);
+        $sections = $matches[0];
+
+        $this->assertCount(10, $sections);
+
+        // 1. Hero: Navy (hero class)
+        $this->assertStringContainsString('class="hero"', $sections[0]);
+
+        // 2. About: White (section alt)
+        $this->assertStringContainsString('id="about"', $sections[1]);
+        $this->assertStringContainsString('section alt', $sections[1]);
+
+        // 3. Products: Navy (section without alt)
+        $this->assertStringContainsString('id="products"', $sections[2]);
+        $this->assertStringContainsString('class="section"', $sections[2]);
+        $this->assertStringNotContainsString('alt', $sections[2]);
+
+        // 4. Solutions: White (section alt)
+        $this->assertStringContainsString('id="solutions"', $sections[3]);
+        $this->assertStringContainsString('section alt', $sections[3]);
+
+        // 5. Process: Navy (section without alt)
+        $this->assertStringContainsString('id="process"', $sections[4]);
+        $this->assertStringContainsString('class="section"', $sections[4]);
+        $this->assertStringNotContainsString('alt', $sections[4]);
+
+        // 6. Team: White (section alt)
+        $this->assertStringContainsString('id="team"', $sections[5]);
+        $this->assertStringContainsString('section alt', $sections[5]);
+
+        // 7. Showroom: Navy (section without alt)
+        $this->assertStringContainsString('id="showroom"', $sections[6]);
+        $this->assertStringContainsString('class="section"', $sections[6]);
+        $this->assertStringNotContainsString('alt', $sections[6]);
+
+        // 8. Global Supply Network: White (section alt)
+        $this->assertStringContainsString('class="section alt"', $sections[7]);
+
+        // 9. Gallery: Navy (section without alt)
+        $this->assertStringContainsString('id="gallery"', $sections[8]);
+        $this->assertStringContainsString('class="section"', $sections[8]);
+        $this->assertStringNotContainsString('alt', $sections[8]);
+
+        // 10. Contact: White (section alt)
+        $this->assertStringContainsString('id="contact"', $sections[9]);
+        $this->assertStringContainsString('section alt', $sections[9]);
     }
 }

@@ -15,7 +15,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="container">
     <div class="team-grid">
       @forelse($teamMembers as $member)

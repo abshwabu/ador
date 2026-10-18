@@ -50,11 +50,11 @@
 </section>
 
 @if($project->body)
-  <section class="section">
+  <section class="section alt">
     <div class="container">
       <div class="project-content-wrap">
         <div class="kicker" style="margin-bottom: 12px;">Project Scope & Execution</div>
-        <h2 style="font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 32px; color: #fff; margin-top: 0; margin-bottom: 24px;">Project Overview</h2>
+        <h2 style="font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 32px; margin-top: 0; margin-bottom: 24px;">Project Overview</h2>
         {!! nl2br(e($project->body)) !!}
       </div>
     </div>
@@ -62,7 +62,7 @@
 @endif
 
 @if($project->images && $project->images->isNotEmpty())
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <div class="section-head">
         <div class="kicker">Visual Gallery</div>
@@ -212,7 +212,7 @@
 @endif
 
 @if(isset($relatedProjects) && $relatedProjects->isNotEmpty())
-  <section class="section">
+  <section class="section alt">
     <div class="container">
       <div class="section-head">
         <div class="kicker">Explore More Work</div>
