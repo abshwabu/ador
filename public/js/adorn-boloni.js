@@ -150,7 +150,7 @@
   const autoHeightScrollRoot = document.querySelector('#fullpage .fp-section.fp-auto-height');
   const allWow = Array.from(document.querySelectorAll('.wow'));
   if (allWow.length > 0) {
-    if (autoHeightScrollRoot && isDesktop()) {
+    if (autoHeightScrollRoot) {
       const insideAuto = allWow.filter((el) => autoHeightScrollRoot.contains(el));
       const outsideAuto = allWow.filter((el) => !autoHeightScrollRoot.contains(el));
       setupWowObserver(outsideAuto, null);
@@ -215,8 +215,8 @@
         dot.classList.toggle('active', i === currentIndex);
       });
 
-      if (isDesktop() && track) {
-        track.style.transform = `translate3d(0, -${currentIndex * 100}vh, 0)`;
+      if (track) {
+        track.style.transform = `translate3d(0, -${currentIndex * 100}%, 0)`;
       }
 
       if (header) {
@@ -227,7 +227,7 @@
         topBtn.classList.toggle('cd-is-visible', currentIndex > 0);
       }
 
-      // Replay Section 8 wow animations cleanly when entering Section 8
+      // Trigger visible .wow elements inside Section 8 when snapping into it
       if (sections[currentIndex].classList.contains('fp-auto-height')) {
         sections[currentIndex].querySelectorAll('.wow').forEach((el) => {
           const rect = el.getBoundingClientRect();
@@ -246,13 +246,8 @@
       if (index === currentIndex || isAnimating) return;
       if (index < 0 || index >= sections.length) return;
 
-      if (!isDesktop()) {
-        sections[index].scrollIntoView({ behavior: 'smooth' });
-        setActiveSection(index);
-        return;
-      }
-
       isAnimating = true;
+      sections[index].scrollTop = 0;
       setActiveSection(index);
 
       clearTimeout(wheelCooldown);
@@ -264,6 +259,23 @@
     // Expose globally for hash navigation & external triggers
     window.boloniGoToSection = goToSection;
 
+    const isOverlayOpen = () => {
+      return Boolean(
+        document.querySelector('.boloni-modal.active, .boloni-modal.show') ||
+          (navEl && navEl.classList.contains('on'))
+      );
+    };
+
+    const canScrollInternally = (sec, directionDown) => {
+      if (!sec) return false;
+      const hasOverflow = sec.scrollHeight > sec.clientHeight + 6;
+      if (!hasOverflow) return false;
+      if (directionDown) {
+        return sec.scrollTop + sec.clientHeight < sec.scrollHeight - 6;
+      }
+      return sec.scrollTop > 6;
+    };
+
     // Resolve initial URL hash (e.g. /#contact, /#products)
     const resolveHash = (hash) => {
       if (!hash) return false;
@@ -274,12 +286,10 @@
       const idx = sections.findIndex((sec) => sec === targetEl || sec.contains(targetEl));
       if (idx !== -1) {
         setActiveSection(idx);
-        if (isDesktop() && sections[idx].classList.contains('fp-auto-height') && targetEl !== sections[idx]) {
+        if (targetEl !== sections[idx]) {
           setTimeout(() => {
             targetEl.scrollIntoView({ behavior: 'smooth' });
           }, 420);
-        } else if (!isDesktop()) {
-          targetEl.scrollIntoView({ behavior: 'smooth' });
         }
         return true;
       }
@@ -301,13 +311,10 @@
     if (topBtn) {
       topBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (isDesktop()) {
-          const lastSec = sections[sections.length - 1];
-          if (lastSec) lastSec.scrollTop = 0;
-          goToSection(0);
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        sections.forEach((s) => {
+          s.scrollTop = 0;
+        });
+        goToSection(0);
       });
     }
 
@@ -333,30 +340,23 @@
       });
     });
 
-    // Wheel snapping on desktop
+    // Wheel / trackpad snapping on ALL screen sizes (respecting scrollable sections)
     window.addEventListener(
       'wheel',
       (e) => {
-        if (!isDesktop()) return;
-        // Do not hijack wheel when lightbox modal is open
-        if (document.querySelector('.boloni-modal.active, .boloni-modal.show')) return;
+        if (isOverlayOpen()) return;
 
         const activeSec = sections[currentIndex];
         const delta = e.deltaY;
         if (Math.abs(delta) < 12) return;
 
-        // If inside the scrollable final section (banner + contact form + footer)
-        if (activeSec && activeSec.classList.contains('fp-auto-height')) {
-          const atTop = activeSec.scrollTop <= 2;
-          if (delta < 0 && atTop) {
-            e.preventDefault();
-            goToSection(currentIndex - 1);
-          }
+        const goingDown = delta > 0;
+        if (canScrollInternally(activeSec, goingDown)) {
           return;
         }
 
         e.preventDefault();
-        if (delta > 0) {
+        if (goingDown) {
           goToSection(currentIndex + 1);
         } else {
           goToSection(currentIndex - 1);
@@ -365,21 +365,77 @@
       { passive: false }
     );
 
-    // Keyboard navigation on desktop
+    // Touch swipe snapping for tablets & mobile phones (respecting scrollable sections)
+    let touchStartY = 0;
+    let touchStartX = 0;
+    let touchTracking = false;
+
+    fullpage.addEventListener(
+      'touchstart',
+      (e) => {
+        if (isOverlayOpen() || e.touches.length !== 1) return;
+        touchStartY = e.touches[0].clientY;
+        touchStartX = e.touches[0].clientX;
+        touchTracking = true;
+      },
+      { passive: true }
+    );
+
+    fullpage.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!touchTracking || isOverlayOpen() || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - touchStartY;
+        const dx = e.touches[0].clientX - touchStartX;
+        if (Math.abs(dx) > Math.abs(dy)) return;
+
+        const activeSec = sections[currentIndex];
+        const goingDown = dy < 0;
+        if (!canScrollInternally(activeSec, goingDown)) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    fullpage.addEventListener(
+      'touchend',
+      (e) => {
+        if (!touchTracking || isOverlayOpen() || !e.changedTouches.length) return;
+        touchTracking = false;
+
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > Math.abs(dy) || Math.abs(dy) < 42) return;
+
+        const activeSec = sections[currentIndex];
+        const goingDown = dy < 0;
+        if (canScrollInternally(activeSec, goingDown)) {
+          return;
+        }
+
+        if (goingDown) {
+          goToSection(currentIndex + 1);
+        } else {
+          goToSection(currentIndex - 1);
+        }
+      },
+      { passive: true }
+    );
+
+    // Keyboard navigation on ALL screen sizes
     document.addEventListener('keydown', (e) => {
-      if (!isDesktop()) return;
-      if (document.querySelector('.boloni-modal.active, .boloni-modal.show')) return;
+      if (isOverlayOpen()) return;
       const tag = (document.activeElement && document.activeElement.tagName) || '';
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
 
+      const activeSec = sections[currentIndex];
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-        const activeSec = sections[currentIndex];
-        if (activeSec && activeSec.classList.contains('fp-auto-height')) return;
+        if (canScrollInternally(activeSec, true)) return;
         e.preventDefault();
         goToSection(currentIndex + 1);
       } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-        const activeSec = sections[currentIndex];
-        if (activeSec && activeSec.classList.contains('fp-auto-height') && activeSec.scrollTop > 4) return;
+        if (canScrollInternally(activeSec, false)) return;
         e.preventDefault();
         goToSection(currentIndex - 1);
       } else if (e.key === 'Home') {
@@ -391,28 +447,9 @@
       }
     });
 
-    // Mobile / tablet fallback: activate sections via IntersectionObserver
-    if ('IntersectionObserver' in window) {
-      const mobileSecObserver = new IntersectionObserver(
-        (entries) => {
-          if (isDesktop()) return;
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('active');
-              animateCounters(entry.target);
-            }
-          });
-        },
-        { threshold: 0.05, rootMargin: '0px 0px -40px 0px' }
-      );
-      sections.forEach((sec) => mobileSecObserver.observe(sec));
-    }
-
     window.addEventListener('resize', () => {
-      if (isDesktop() && track) {
-        track.style.transform = `translate3d(0, -${currentIndex * 100}vh, 0)`;
-      } else if (track) {
-        track.style.transform = 'none';
+      if (track) {
+        track.style.transform = `translate3d(0, -${currentIndex * 100}%, 0)`;
       }
     });
 

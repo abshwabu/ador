@@ -1070,41 +1070,52 @@ header.Header .right-box .search .box .btn:hover {
 }
 
 /* ==========================================================================
-   Homepage Full-Page Snap Engine (#fullpage & #fp-nav)
+   Homepage Full-Page Snap Engine (#fullpage & #fp-nav — ALL Screen Sizes)
    ========================================================================== */
 body.is-homepage {
   background: var(--bg-dark);
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  overscroll-behavior: none;
 }
 
-@media (min-width: 1025px) {
-  body.is-homepage {
-    overflow: hidden;
-    height: 100vh;
-  }
-  #fullpage {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-  }
-  #fullpage .fp-track {
-    width: 100%;
-    transition: transform 0.78s cubic-bezier(0.645, 0.045, 0.355, 1);
-    will-change: transform;
-  }
-  #fullpage .fp-section {
-    height: 100vh;
-    width: 100%;
-    position: relative;
-    overflow: hidden;
-  }
-  #fullpage .fp-section.fp-auto-height {
-    height: 100vh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(223, 183, 141, 0.45) #1e1e1e;
-  }
+body.is-homepage #main-wrapper {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+#fullpage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#fullpage .fp-track {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.78s cubic-bezier(0.645, 0.045, 0.355, 1);
+  will-change: transform;
+}
+
+#fullpage .fp-section {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(223, 183, 141, 0.45) #1e1e1e;
+}
+
+#fullpage .fp-section.section1 {
+  overflow: hidden;
 }
 
 /* Left-edge vertical dot navigation (#fp-nav — exact Boloni left dots) */
@@ -1192,7 +1203,30 @@ body.is-homepage {
 
 @media (max-width: 1024px) {
   #fp-nav {
+    left: 10px;
+  }
+  #fp-nav ul {
+    gap: 11px;
+  }
+  #fp-nav ul li .fp-tooltip {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  #fp-nav {
+    left: 6px;
+  }
+  #fp-nav ul {
+    gap: 9px;
+  }
+  #fp-nav ul li a span {
+    width: 6px;
+    height: 6px;
+  }
+  #fp-nav ul li a.active span {
+    width: 8px;
+    height: 8px;
   }
 }
 
@@ -1206,13 +1240,30 @@ body.is-homepage {
 }
 
 .section .ibox {
-  min-height: 100vh;
+  min-height: 100%;
+  width: 100%;
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
   position: relative;
   color: #ffffff;
   padding: 0.9rem 0.6rem 0.6rem;
+  transform: scale(0.86);
+  opacity: 0.5;
+  transition: transform 0.78s cubic-bezier(0.445, 0.145, 0.355, 1), opacity 0.78s cubic-bezier(0.445, 0.145, 0.355, 1);
+}
+
+.section.active .ibox {
+  transform: translate(0, 0) scale(1);
+  opacity: 1;
+  transition: transform 0.65s cubic-bezier(0.445, 0.145, 0.355, 1), opacity 0.65s cubic-bezier(0.445, 0.145, 0.355, 1);
+}
+
+.section.section1 .ibox {
+  transform: scale(1);
+  opacity: 1;
+  padding: 0;
+  height: 100%;
 }
 
 .flexcenter .ibox {
@@ -1240,34 +1291,11 @@ body.is-homepage {
   pointer-events: none;
 }
 
-@media (min-width: 1025px) {
-  .section .ibox {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    transform: scale(0.84);
-    opacity: 0.5;
-    transition: transform 0.8s cubic-bezier(0.445, 0.145, 0.355, 1), opacity 0.8s cubic-bezier(0.445, 0.145, 0.355, 1);
-  }
-  .section.active .ibox {
-    transform: translate(0, 0) scale(1);
-    opacity: 1;
-    transition: transform 0.65s cubic-bezier(0.445, 0.145, 0.355, 1), opacity 0.65s cubic-bezier(0.445, 0.145, 0.355, 1);
-  }
-  .section.section1 .ibox {
-    transform: scale(1);
-    opacity: 1;
-    padding: 0;
-  }
-}
-
 @media (max-width: 1024px) {
   .section .ibox {
-    min-height: auto;
-    padding: 1.15rem 0.32rem 0.95rem;
+    padding: 1.2rem 0.42rem 0.75rem 0.58rem;
   }
   .section.section1 .ibox {
-    min-height: 100vh;
     padding: 0;
   }
 }
@@ -1282,7 +1310,9 @@ body.is-homepage {
   z-index: 1;
   overflow: hidden;
   width: 100%;
-  height: 100vh;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: #141414;
 }
 
@@ -4227,7 +4257,7 @@ footer.Footer .flex .right-box .icp .text {
   .section6 .list li { width: calc(50% - 6px); height: 3rem; }
   .section6 .list .info { opacity: 1; visibility: visible; bottom: 0; }
   .section7 .list li { min-width: 45%; }
-  .section8 .flex { flex-direction: column; align-items: flex-start; min-height: auto; padding: 0.8rem 0; }
+  .section8 .flex { flex-direction: column; align-items: flex-start; min-height: auto; padding: 1.25rem 0 0.75rem; }
   .section8 .flex .title { max-width: 100%; font-size: 0.38rem; }
   footer.Footer .flex { flex-direction: column; }
   footer.Footer .flex .left-box { width: 100%; }

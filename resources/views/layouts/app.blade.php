@@ -88,7 +88,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Barlow:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="{{ asset('css/adorn-boloni.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('css/adorn-boloni.css') }}?v=5">
 @stack('styles')
 </head>
 <body class="@yield('body_class')">
@@ -366,7 +366,7 @@
   </li>
 </ul>
 
-<script src="{{ asset('js/adorn-boloni.js') }}?v=3" defer></script>
+<script src="{{ asset('js/adorn-boloni.js') }}?v=5" defer></script>
 @stack('scripts')
 </body>
 </html>
