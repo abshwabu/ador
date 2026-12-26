@@ -4,59 +4,99 @@
 @section('meta_description', 'Explore our portfolio of luxury residential villas, developer mock-up apartments, and commercial projects in Addis Ababa, Ethiopia.')
 
 @section('content')
-<section class="page-hero">
-  <div class="container">
-    <div class="kicker">Featured Work & Case Studies</div>
-    <h1>Crafted Spaces. Proven Delivery.</h1>
-    <p>Explore our portfolio of bespoke private residences, commercial corporate offices, and developer apartment interior finishing across Ethiopia.</p>
-    <div>
-      <a href="{{ route('home') }}" class="btn btn-outline">&larr; Back to Home</a>
-    </div>
+@php
+  $categories = $projects->pluck('category')->filter()->unique()->values();
+@endphp
+
+<section class="column-banner shij-banner">
+  <img src="{{ $resolveImage($projects->first()?->cover_image ?? 'images/hero.jpg', 'images/hero.jpg') }}" alt="Portfolio & Projects">
+  <div class="txt">
+    <h1 class="en wow fadeInUp" data-wow-delay="0.1s">CRAFTED SPACES. PROVEN DELIVERY.</h1>
+    <div class="cn wow fadeInUp" data-wow-delay="0.25s">Featured Work &amp; Case Studies</div>
+    <div class="subtit wow fadeInUp" data-wow-delay="0.4s">{{ $settings->contact_address ?? 'Addis Ababa, Ethiopia' }}</div>
   </div>
 </section>
 
-<section class="section alt">
-  <div class="container">
-    <div class="portfolio-grid">
-      @forelse($projects as $project)
-        <article class="project-card">
-          @if($project->featured)
-            <span class="project-featured">Featured</span>
-          @endif
-          <div class="project-img-wrap">
-            <img src="{{ $resolveImage($project->cover_image, 'images/hero.jpg') }}" alt="{{ $project->title }}" loading="lazy">
-            @if($project->category)
-              <span class="project-badge">{{ $project->category }}</span>
-            @endif
-          </div>
-          <div class="project-body">
-            <h2 class="project-title">
-              <a href="{{ route('portfolio.show', $project->slug) }}">{{ $project->title }}</a>
-            </h2>
-            @if($project->excerpt)
-              <p class="project-excerpt">{{ $project->excerpt }}</p>
-            @endif
-            <div class="project-meta">
-              <span>{{ $project->location ?? 'Addis Ababa' }} · {{ $project->year ?? '2026' }}</span>
-              <a href="{{ route('portfolio.show', $project->slug) }}" class="project-link">
-                View Project
-                <svg style="width:16px;height:16px" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-      @empty
-        <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
-          <p style="font-size: 18px; color: var(--muted);">No portfolio projects published yet.</p>
-        </div>
-      @endforelse
-    </div>
+<nav class="Location" aria-label="Breadcrumb">
+  <div class="w1600 flex">
+    <span class="loc-prefix">Location :</span>
+    <a href="{{ route('home') }}">Home</a>
+    <span class="current-loc">Portfolio</span>
+  </div>
+</nav>
 
-    <div class="cta-banner">
-      <h2>Have an Interior Project in Mind?</h2>
-      <p>From architectural brief and factory procurement to container delivery and precision assembly in Ethiopia, we manage every milestone.</p>
-      <a href="{{ route('home') }}#contact" class="btn btn-gold">Discuss Your Project</a>
+<section class="Case_Sj">
+  <div class="w1600">
+    @if($categories->count() > 1)
+      <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+        <button type="button" class="filter-tab active" data-filter="all">All Projects</button>
+        @foreach($categories as $category)
+          <button type="button" class="filter-tab" data-filter="{{ strtolower($category) }}">{{ $category }}</button>
+        @endforeach
+      </div>
+    @endif
+
+    <ul id="portfolioGrid">
+      @forelse($projects as $project)
+        <li class="wow fadeInUp" data-category="{{ strtolower((string) $project->category) }}" data-wow-delay="{{ ($loop->index % 3) * 0.1 }}s">
+          <a href="{{ route('portfolio.show', $project->slug) }}">
+            <div class="img">
+              <img src="{{ $resolveImage($project->cover_image, 'images/hero.jpg') }}" alt="{{ $project->title }}" loading="lazy">
+              <div class="eye" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </div>
+            </div>
+          </a>
+          <div class="meta-line">
+            <span>{{ $project->category ?? 'Interior Finishing' }}</span>
+            <span>{{ $project->location ?? 'Addis Ababa' }} · {{ $project->year ?? '2026' }}</span>
+          </div>
+          <h2 class="tit">
+            <a href="{{ route('portfolio.show', $project->slug) }}">{{ $project->title }}</a>
+          </h2>
+          @if($project->excerpt)
+            <p class="excerpt">{{ $project->excerpt }}</p>
+          @endif
+        </li>
+      @empty
+        <li style="grid-column: 1 / -1; text-align: center; padding: 0.8rem 0; color: #666666;">
+          No portfolio projects published yet.
+        </li>
+      @endforelse
+    </ul>
+
+    <div class="section8" style="margin-top: 0.9rem; background-image: url('{{ $resolveImage($settings->hero_image, 'images/hero.jpg') }}');">
+      <div class="w1600 flex" style="width: 90%; min-height: 2.9rem;">
+        <div>
+          <div class="title" style="font-size: 0.38rem; max-width: 100%;">Have an Interior Project in Mind?</div>
+          <div class="sub">From architectural brief and factory procurement to container delivery and precision assembly in Ethiopia.</div>
+        </div>
+        <div class="public-more">
+          <a href="{{ route('contact.index') }}">Discuss Your Project</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+  const tabs = document.querySelectorAll('.Case_Sj .filter-tab');
+  const cards = document.querySelectorAll('#portfolioGrid > li[data-category]');
+  if (!tabs.length || !cards.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-filter');
+      tabs.forEach((t) => t.classList.toggle('active', t === tab));
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        card.style.display = target === 'all' || cat === target ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+@endpush

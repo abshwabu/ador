@@ -183,7 +183,7 @@ class HomeTest extends TestCase
         $response->assertDontSee('Foshan', false);
     }
 
-    public function test_homepage_sections_alternate_navy_and_white_order(): void
+    public function test_homepage_renders_eight_fullpage_sections_in_order(): void
     {
         $this->seed(SettingSeeder::class);
         $this->seed(ContentSeeder::class);
@@ -193,52 +193,36 @@ class HomeTest extends TestCase
 
         $content = $response->getContent();
 
-        // Check the exact order of section opening tags
+        $response->assertSee('id="fullpage"', false);
+        $response->assertSee('id="fp-nav"', false);
+
         preg_match_all('/<section[^>]*>/i', $content, $matches);
         $sections = $matches[0];
 
-        $this->assertCount(10, $sections);
+        $this->assertCount(8, $sections);
 
-        // 1. Hero: Navy (hero class)
-        $this->assertStringContainsString('class="hero"', $sections[0]);
+        $this->assertStringContainsString('id="home"', $sections[0]);
+        $this->assertStringContainsString('section1', $sections[0]);
 
-        // 2. About: White (section alt)
-        $this->assertStringContainsString('id="about"', $sections[1]);
-        $this->assertStringContainsString('section alt', $sections[1]);
+        $this->assertStringContainsString('id="products"', $sections[1]);
+        $this->assertStringContainsString('section2', $sections[1]);
 
-        // 3. Products: Navy (section without alt)
-        $this->assertStringContainsString('id="products"', $sections[2]);
-        $this->assertStringContainsString('class="section"', $sections[2]);
-        $this->assertStringNotContainsString('alt', $sections[2]);
+        $this->assertStringContainsString('id="solutions"', $sections[2]);
+        $this->assertStringContainsString('section3', $sections[2]);
 
-        // 4. Solutions: White (section alt)
-        $this->assertStringContainsString('id="solutions"', $sections[3]);
-        $this->assertStringContainsString('section alt', $sections[3]);
+        $this->assertStringContainsString('id="gallery"', $sections[3]);
+        $this->assertStringContainsString('section4', $sections[3]);
 
-        // 5. Process: Navy (section without alt)
-        $this->assertStringContainsString('id="process"', $sections[4]);
-        $this->assertStringContainsString('class="section"', $sections[4]);
-        $this->assertStringNotContainsString('alt', $sections[4]);
+        $this->assertStringContainsString('id="about"', $sections[4]);
+        $this->assertStringContainsString('section5', $sections[4]);
 
-        // 6. Team: White (section alt)
-        $this->assertStringContainsString('id="team"', $sections[5]);
-        $this->assertStringContainsString('section alt', $sections[5]);
+        $this->assertStringContainsString('id="portfolio"', $sections[5]);
+        $this->assertStringContainsString('section6', $sections[5]);
 
-        // 7. Showroom: Navy (section without alt)
-        $this->assertStringContainsString('id="showroom"', $sections[6]);
-        $this->assertStringContainsString('class="section"', $sections[6]);
-        $this->assertStringNotContainsString('alt', $sections[6]);
+        $this->assertStringContainsString('id="process"', $sections[6]);
+        $this->assertStringContainsString('section7', $sections[6]);
 
-        // 8. Global Supply Network: White (section alt)
-        $this->assertStringContainsString('class="section alt"', $sections[7]);
-
-        // 9. Gallery: Navy (section without alt)
-        $this->assertStringContainsString('id="gallery"', $sections[8]);
-        $this->assertStringContainsString('class="section"', $sections[8]);
-        $this->assertStringNotContainsString('alt', $sections[8]);
-
-        // 10. Contact: White (section alt)
-        $this->assertStringContainsString('id="contact"', $sections[9]);
-        $this->assertStringContainsString('section alt', $sections[9]);
+        $this->assertStringContainsString('id="showroom"', $sections[7]);
+        $this->assertStringContainsString('fp-auto-height', $sections[7]);
     }
 }

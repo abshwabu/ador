@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\GalleryItem;
 use App\Models\ProcessStep;
 use App\Models\Product;
+use App\Models\Project;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\TeamMember;
@@ -20,6 +21,7 @@ class HomeController extends Controller
         $processSteps = ProcessStep::where('is_active', true)->orderBy('sort_order')->get();
         $teamMembers = TeamMember::where('is_active', true)->where('featured', true)->orderBy('sort_order')->get();
         $galleryItems = GalleryItem::where('is_active', true)->orderBy('sort_order')->get();
+        $projects = Project::where('is_active', true)->orderBy('sort_order')->take(6)->get();
 
         return view('home', compact(
             'settings',
@@ -27,7 +29,8 @@ class HomeController extends Controller
             'services',
             'processSteps',
             'teamMembers',
-            'galleryItems'
+            'galleryItems',
+            'projects'
         ));
     }
 }
