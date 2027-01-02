@@ -8,34 +8,37 @@
    ========================================================================== */
 
 :root {
-  --font-display: 'DINPro-Light', 'DIN Pro', 'Barlow', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'Helvetica Neue', Helvetica, 'Arimo', Arial, sans-serif;
-  --font-arial: 'Arimo', Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --font-display: 'Montserrat', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Montserrat', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-arial: 'Montserrat', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --bg-dark: #1e1e1e;
-  --bg-footer: #222222;
-  --bg-banner: #333333;
-  --bg-taupe: #c0b2a5;
-  --bg-light: #f6f5f3;
+  /* Default Adorn Trading PLC Logo Palette (Dark Navy + Amber / Coral / Rose) */
+  --bg-dark: #042641;
+  --bg-footer: #031b2e;
+  --bg-banner: #031b2e;
+  --bg-surface: #073357;
+  --bg-taupe: #073357;
+  --bg-light: #f6f7f9;
 
-  --gold-champagne: #f7ddb5;
-  --gold-sand: #e1ba92;
-  --gold-warm: #dfb78d;
-  --gold-tan: #e1bb92;
-  --gold-bullet: #dec7a4;
-  --gold-grad-start: #d3aa7f;
-  --gold-grad-end: #e1bb92;
-  --gold-btn-top: #b09c7c;
-  --gold-btn-bot: #806f54;
+  --gold-champagne: #f5a337;
+  --gold-sand: #fbd572;
+  --gold-warm: #ed9c39;
+  --gold-tan: #ed9c39;
+  --gold-bullet: #f5a337;
+  --gold-grad-start: #f5a337;
+  --gold-grad-end: #d22f49;
+  --gold-btn-top: #f5a337;
+  --gold-btn-bot: #d22f49;
+  --brand-highlight: #d22f49;
 
-  --border-dark: #3a3a3a;
-  --border-light: #e7e7e7;
-  --border-input: #e5e5e5;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-light: #e2e8f0;
+  --border-input: #d5dee8;
   --text-white: #ffffff;
-  --text-black: #000000;
-  --text-dark: #333333;
-  --text-muted-light: #555555;
-  --text-muted-dark: #999999;
+  --text-black: #042641;
+  --text-dark: #042641;
+  --text-muted-light: #475569;
+  --text-muted-dark: #9fb3c8;
 }
 
 /* Reset & Fluid rem Scaling (exact Boloni Global breakpoints) */
@@ -147,12 +150,12 @@ button, a, input, textarea, select {
   z-index: 1;
 }
 
-/* Subtle linen architectural background (recreates Products-bg.jpg) */
+/* Subtle architectural textured light background */
 .boloni-light-bg {
-  background-color: #f5f4f2;
+  background-color: var(--bg-light);
   background-image:
-    radial-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 0),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(242, 240, 236, 0.8) 100%);
+    radial-gradient(color-mix(in srgb, var(--bg-dark) 4%, transparent) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, color-mix(in srgb, var(--bg-light) 92%, var(--bg-dark) 4%) 100%);
   background-size: 16px 16px, 100% 100%;
 }
 
@@ -173,7 +176,7 @@ button, a, input, textarea, select {
 .public-title2 {
   font-size: 0.72rem;
   font-weight: 400;
-  color: #000000;
+  color: var(--text-dark);
   text-align: center;
   text-transform: uppercase;
   line-height: 1.1;
@@ -262,8 +265,8 @@ button, a, input, textarea, select {
 
 .public-more:hover a,
 .public-more:hover button {
-  border-color: #ffffff;
-  color: #222222;
+  border-color: var(--gold-champagne);
+  color: var(--bg-footer);
 }
 
 .public-more:hover a::after,
@@ -273,18 +276,18 @@ button, a, input, textarea, select {
 
 .public-more.dark-mode a,
 .public-more.dark-mode button {
-  color: #222222;
-  border-color: rgba(0, 0, 0, 0.25);
+  color: var(--text-dark);
+  border-color: color-mix(in srgb, var(--text-dark) 30%, transparent);
 }
 
 .public-more.dark-mode::before {
-  background-color: var(--gold-tan);
+  background: linear-gradient(90deg, var(--gold-grad-start), var(--gold-warm), var(--gold-grad-end));
 }
 
 .public-more.dark-mode:hover a,
 .public-more.dark-mode:hover button {
   color: #ffffff;
-  border-color: var(--gold-tan);
+  border-color: transparent;
 }
 
 .public-more-row {
@@ -313,15 +316,17 @@ header.Header {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  background: color-mix(in srgb, var(--bg-dark) 78%, transparent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 header.Header.bg {
-  background: rgba(0, 0, 0, 0.84);
-  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+  background: color-mix(in srgb, var(--bg-footer) 94%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--gold-champagne) 24%, transparent);
+  box-shadow: 0 4px 22px rgba(0, 0, 0, 0.34);
 }
 
 header.Header .pad60 {
@@ -481,13 +486,13 @@ header.Header .right-box .NavPull {
   width: 14.5rem;
   max-width: calc(100vw - 0.8rem);
   z-index: 100;
-  background: rgba(0, 0, 0, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg-footer) 92%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   display: none;
   transform: translateX(-50%);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+  border-top: 1px solid color-mix(in srgb, var(--gold-champagne) 28%, transparent);
 }
 
 header.Header .right-box nav li.onli .NavPull {
@@ -506,7 +511,7 @@ header.Header .right-box .NavPull::after {
   top: 0;
   width: 50%;
   height: 100%;
-  background: rgba(21, 21, 21, 0.78);
+  background: color-mix(in srgb, var(--bg-dark) 92%, transparent);
   content: "";
   z-index: 0;
   pointer-events: none;
@@ -585,9 +590,9 @@ header.Header .right-box .NavPull .Navtab dd .sub {
   display: flex;
   flex-wrap: wrap;
   gap: 0.04rem 0.14rem;
-  background: rgba(12, 12, 12, 0.92);
+  background: color-mix(in srgb, var(--bg-footer) 96%, transparent);
   padding: 0.14rem 0.18rem;
-  border-left: 1px solid rgba(247, 221, 181, 0.25);
+  border-left: 2px solid color-mix(in srgb, var(--gold-champagne) 55%, transparent);
 }
 
 header.Header .right-box .NavPull .Navtab dd .sub dd {
@@ -812,7 +817,8 @@ header.Header .right-box .search .box {
   transition: all 0.3s ease;
   width: 5rem;
   max-width: calc(100vw - 0.6rem);
-  background: rgba(0, 0, 0, 0.85);
+  background: color-mix(in srgb, var(--bg-footer) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold-champagne) 22%, transparent);
   backdrop-filter: blur(12px);
   padding: 0.2rem;
   visibility: hidden;
@@ -1284,7 +1290,7 @@ body.is-homepage #main-wrapper {
   top: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.45);
+  background: color-mix(in srgb, var(--bg-footer) 60%, transparent);
   content: "";
   transition: background-color 0.6s ease;
   z-index: 1;
@@ -1346,7 +1352,12 @@ body.is-homepage #main-wrapper {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.42) 48%, rgba(0, 0, 0, 0.68) 100%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-footer) 64%, transparent) 0%,
+    color-mix(in srgb, var(--bg-dark) 48%, transparent) 48%,
+    color-mix(in srgb, var(--bg-footer) 80%, transparent) 100%
+  );
 }
 
 .HomeBan .hero-overlay {
@@ -1517,10 +1528,10 @@ body.is-homepage #main-wrapper {
 
 /* Section 2: Brand & Products Collection (.section2) */
 .section2 .ibox::after {
-  background: rgba(0, 0, 0, 0.64);
+  background: color-mix(in srgb, var(--bg-footer) 72%, transparent);
 }
 .section2.active .ibox::after {
-  background: rgba(0, 0, 0, 0.54);
+  background: color-mix(in srgb, var(--bg-dark) 64%, transparent);
 }
 
 .section2-products-strip {
@@ -1536,7 +1547,7 @@ body.is-homepage #main-wrapper {
   position: relative;
   display: block;
   overflow: hidden;
-  background: rgba(15, 15, 15, 0.65);
+  background: color-mix(in srgb, var(--bg-surface) 78%, transparent);
   border: 1px solid rgba(255, 255, 255, 0.14);
   transition: border-color 0.35s ease, transform 0.35s ease;
 }
@@ -1606,10 +1617,10 @@ body.is-homepage #main-wrapper {
 
 /* Section 3: Whole-Home Interior Solutions (.section3) */
 .section3 .ibox::after {
-  background: rgba(0, 0, 0, 0.68);
+  background: color-mix(in srgb, var(--bg-footer) 74%, transparent);
 }
 .section3.active .ibox::after {
-  background: rgba(0, 0, 0, 0.56);
+  background: color-mix(in srgb, var(--bg-dark) 64%, transparent);
 }
 
 .section3-services {
@@ -1623,16 +1634,16 @@ body.is-homepage #main-wrapper {
 
 .section3-service-item {
   padding: 0.28rem 0.24rem;
-  background: rgba(0, 0, 0, 0.42);
+  background: color-mix(in srgb, var(--bg-surface) 64%, transparent);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top: 2px solid rgba(223, 183, 141, 0.65);
-  backdrop-filter: blur(6px);
+  border-top: 2px solid var(--gold-warm);
+  backdrop-filter: blur(8px);
   text-align: left;
   transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
 }
 
 .section3-service-item:hover {
-  background: rgba(0, 0, 0, 0.66);
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
   border-color: var(--gold-champagne);
   transform: translateY(-4px);
 }
@@ -1665,10 +1676,10 @@ body.is-homepage #main-wrapper {
 
 /* Section 4: Visual Inspiration & Leadership Showcase (.section4) */
 .section4 .ibox::after {
-  background: rgba(0, 0, 0, 0.62);
+  background: color-mix(in srgb, var(--bg-footer) 70%, transparent);
 }
 .section4.active .ibox::after {
-  background: rgba(0, 0, 0, 0.5);
+  background: color-mix(in srgb, var(--bg-dark) 60%, transparent);
 }
 
 .section4-split {
@@ -1742,7 +1753,7 @@ body.is-homepage #main-wrapper {
 }
 
 .section4-team-panel {
-  background: rgba(0, 0, 0, 0.48);
+  background: color-mix(in srgb, var(--bg-surface) 70%, transparent);
   border: 1px solid rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(8px);
   padding: 0.26rem 0.28rem;
@@ -1833,10 +1844,10 @@ body.is-homepage #main-wrapper {
 
 /* Section 5: Global Supply Network & Counters (.section5) */
 .section5 .ibox::after {
-  background: rgba(0, 0, 0, 0.64);
+  background: color-mix(in srgb, var(--bg-footer) 72%, transparent);
 }
 .section5.active .ibox::after {
-  background: rgba(0, 0, 0, 0.52);
+  background: color-mix(in srgb, var(--bg-dark) 62%, transparent);
 }
 
 .section5 .name {
@@ -1863,8 +1874,8 @@ body.is-homepage #main-wrapper {
   text-align: center;
   flex: 1;
   padding: 0.24rem 0.18rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(0, 0, 0, 0.28);
+  border-top: 2px solid color-mix(in srgb, var(--gold-champagne) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-surface) 58%, transparent);
 }
 
 .section5 .list li .vlue {
@@ -2017,9 +2028,12 @@ body.is-homepage #main-wrapper {
 .section6.active .list li:nth-child(5) { animation: zoomIn 0.9s 0.84s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .section6.active .list li:nth-child(6) { animation: zoomIn 0.9s 0.94s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* Section 7: How We Work / 5-Step Pillars (.section7 — Matte Dark #1e1e1e) */
+/* Section 7: How We Work / 5-Step Pillars (.section7 — Matte Dark Navy Base) */
 .section7 .ibox {
-  background: var(--bg-dark);
+  background:
+    radial-gradient(circle at 85% 18%, color-mix(in srgb, var(--gold-champagne) 12%, transparent), transparent 45%),
+    radial-gradient(circle at 12% 82%, color-mix(in srgb, var(--brand-highlight) 10%, transparent), transparent 42%),
+    var(--bg-dark);
 }
 
 .section7 .ibox::after {
@@ -2116,7 +2130,7 @@ body.is-homepage #main-wrapper {
   top: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.45);
+  background: color-mix(in srgb, var(--bg-footer) 62%, transparent);
   content: "";
   transition: opacity 0.4s ease;
   z-index: 1;
@@ -2598,7 +2612,12 @@ footer.Footer .flex .right-box .icp .text {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.48) 55%, rgba(0, 0, 0, 0.72) 100%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--bg-footer) 70%, transparent) 0%,
+    color-mix(in srgb, var(--bg-dark) 56%, transparent) 55%,
+    color-mix(in srgb, var(--bg-footer) 80%, transparent) 100%
+  );
   z-index: 1;
 }
 
@@ -2830,7 +2849,7 @@ footer.Footer .flex .right-box .icp .text {
   font-size: 0.3rem;
   font-weight: 300;
   text-transform: uppercase;
-  color: #111111;
+  color: var(--text-dark);
   letter-spacing: 0.05em;
 }
 
@@ -2981,7 +3000,7 @@ footer.Footer .flex .right-box .icp .text {
 
 .Products .list ul li .box .title-space .title a {
   font-size: 0.22rem;
-  color: #000000;
+  color: var(--text-dark);
   line-height: 1.25;
   text-transform: uppercase;
   font-family: var(--font-display);
@@ -3197,7 +3216,7 @@ footer.Footer .flex .right-box .icp .text {
   font-size: 0.21rem;
   font-family: var(--font-display);
   font-weight: 500;
-  color: #222222;
+  color: var(--text-dark);
   line-height: 1.3;
 }
 
@@ -3567,7 +3586,7 @@ footer.Footer .flex .right-box .icp .text {
 
 .BoloniHistory .timeline-list li .item .box .time {
   font-size: 0.44rem;
-  color: #333333;
+  color: var(--text-dark);
   font-family: var(--font-arial);
   line-height: 1;
   font-weight: 400;
@@ -3576,7 +3595,7 @@ footer.Footer .flex .right-box .icp .text {
 .BoloniHistory .timeline-list li .item .box .title {
   margin-top: 0.14rem;
   font-size: 0.2rem;
-  color: #000000;
+  color: var(--text-dark);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -3639,7 +3658,7 @@ footer.Footer .flex .right-box .icp .text {
 .Casa .designer .avatar-monogram {
   width: 100%;
   height: 100%;
-  background: linear-gradient(145deg, #242424 0%, #141414 100%);
+  background: linear-gradient(145deg, var(--bg-dark) 0%, var(--bg-footer) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3770,7 +3789,7 @@ footer.Footer .flex .right-box .icp .text {
   font-size: 0.32rem;
   font-weight: 400;
   text-transform: uppercase;
-  color: #111111;
+  color: var(--text-dark);
   margin-bottom: 0.12rem;
 }
 
@@ -3790,7 +3809,7 @@ footer.Footer .flex .right-box .icp .text {
 .Contact .main-title {
   font-size: 0.46rem;
   font-weight: 400;
-  color: #000000;
+  color: var(--text-dark);
   text-align: center;
   font-family: var(--font-arial);
   text-transform: uppercase;
@@ -3830,7 +3849,7 @@ footer.Footer .flex .right-box .icp .text {
 .Contact .contact-info-cell b,
 .Contact .contact-info-cell a {
   font-size: 0.16rem;
-  color: #111111;
+  color: var(--text-dark);
   font-weight: 500;
   line-height: 1.45;
 }
@@ -3922,9 +3941,9 @@ footer.Footer .flex .right-box .icp .text {
   min-width: 2.8rem;
   height: 0.54rem;
   padding: 0 0.42rem;
-  background: var(--gold-tan);
+  background: linear-gradient(90deg, var(--gold-grad-start) 0%, var(--gold-warm) 55%, var(--gold-grad-end) 100%);
   color: #ffffff;
-  border: 1px solid var(--gold-tan);
+  border: 1px solid transparent;
   font-family: var(--font-display);
   font-size: 0.17rem;
   letter-spacing: 0.12em;
@@ -3934,8 +3953,8 @@ footer.Footer .flex .right-box .icp .text {
 }
 
 .Contact .boloni-submit-btn:hover {
-  background: #222222;
-  border-color: #222222;
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
   color: var(--gold-champagne);
 }
 
@@ -3992,8 +4011,8 @@ footer.Footer .flex .right-box .icp .text {
   z-index: 2;
   width: min(11.6rem, 94vw);
   max-height: 90vh;
-  background: #1d1d1d;
-  border: 1px solid rgba(225, 186, 146, 0.28);
+  background: var(--bg-dark);
+  border: 1px solid color-mix(in srgb, var(--gold-champagne) 32%, transparent);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -4088,7 +4107,7 @@ footer.Footer .flex .right-box .icp .text {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #1d1d1d;
+  background: var(--bg-dark);
 }
 
 .boloni-modal-kicker {

@@ -3,7 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1e1e1e">
+@php
+  $themePrimary = $settings->color_primary ?: \App\Models\Setting::DEFAULT_COLORS['color_primary'];
+  $themeSecondary = $settings->color_secondary ?: \App\Models\Setting::DEFAULT_COLORS['color_secondary'];
+  $themeSurface = $settings->color_surface ?: \App\Models\Setting::DEFAULT_COLORS['color_surface'];
+  $themeAccent = $settings->color_accent ?: \App\Models\Setting::DEFAULT_COLORS['color_accent'];
+  $themeAccentSec = $settings->color_accent_secondary ?: \App\Models\Setting::DEFAULT_COLORS['color_accent_secondary'];
+  $themeHighlight = $settings->color_highlight ?: \App\Models\Setting::DEFAULT_COLORS['color_highlight'];
+  $themeLightBg = $settings->color_light_bg ?: \App\Models\Setting::DEFAULT_COLORS['color_light_bg'];
+  $themeLightText = $settings->color_light_text ?: \App\Models\Setting::DEFAULT_COLORS['color_light_text'];
+@endphp
+<meta name="theme-color" content="{{ $themePrimary }}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="description" content="@yield('meta_description', $settings->meta_description ?? 'Adorn Trading PLC — Global wholesale furnishing, interior finishing, procurement and project support in Addis Ababa, Ethiopia.')">
 <title>@yield('title', $settings->meta_title ?? 'Adorn Trading PLC | Design. Source. Deliver.')</title>
@@ -83,12 +93,34 @@
 ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) !!}
 </script>
 
-<!-- Typography: DIN-inspired Barlow Light + Arimo (Helvetica/Arial equivalent) -->
+<!-- Typography: Montserrat Google Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Barlow:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="{{ asset('css/adorn-boloni.css') }}?v=5">
+<link rel="stylesheet" href="{{ asset('css/adorn-boloni.css') }}?v=7">
+<style id="adorn-brand-theme">
+  :root {
+    --bg-dark: {{ $themePrimary }};
+    --bg-footer: {{ $themeSecondary }};
+    --bg-banner: {{ $themeSecondary }};
+    --bg-surface: {{ $themeSurface }};
+    --bg-taupe: {{ $themeSurface }};
+    --bg-light: {{ $themeLightBg }};
+    --gold-champagne: {{ $themeAccent }};
+    --gold-sand: {{ $themeAccent }};
+    --gold-warm: {{ $themeAccentSec }};
+    --gold-tan: {{ $themeAccentSec }};
+    --gold-bullet: {{ $themeAccent }};
+    --gold-grad-start: {{ $themeAccent }};
+    --gold-grad-end: {{ $themeHighlight }};
+    --gold-btn-top: {{ $themeAccent }};
+    --gold-btn-bot: {{ $themeHighlight }};
+    --brand-highlight: {{ $themeHighlight }};
+    --text-black: {{ $themeLightText }};
+    --text-dark: {{ $themeLightText }};
+  }
+</style>
 @stack('styles')
 </head>
 <body class="@yield('body_class')">
@@ -366,7 +398,7 @@
   </li>
 </ul>
 
-<script src="{{ asset('js/adorn-boloni.js') }}?v=5" defer></script>
+<script src="{{ asset('js/adorn-boloni.js') }}?v=7" defer></script>
 @stack('scripts')
 </body>
 </html>

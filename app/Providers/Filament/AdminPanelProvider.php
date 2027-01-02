@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Models\Setting;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -34,31 +35,50 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('2.75rem')
             ->favicon(asset('favicon.ico'))
             ->colors([
-                'primary' => Color::hex('#dfb78d'),
-                'gray' => Color::Zinc,
+                'primary' => Color::hex('#f5a337'),
+                'gray' => Color::hex('#042641'),
             ])
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): HtmlString => new HtmlString('
-                    <style>
-                        .fi-simple-layout,
-                        .fi-layout {
-                            background-color: #181818 !important;
+                function (): HtmlString {
+                    $primary = '#042641';
+                    $secondary = '#031b2e';
+                    $surface = '#073357';
+                    $accent = '#f5a337';
+
+                    try {
+                        $setting = Setting::first();
+                        if ($setting) {
+                            $primary = $setting->color_primary ?: $primary;
+                            $secondary = $setting->color_secondary ?: $secondary;
+                            $surface = $setting->color_surface ?: $surface;
+                            $accent = $setting->color_accent ?: $accent;
                         }
-                        .fi-simple-main {
-                            background-color: #222222 !important;
-                            border: 1px solid rgba(223, 183, 141, 0.2) !important;
-                        }
-                        .fi-sidebar {
-                            background-color: #141414 !important;
-                            border-color: rgba(255, 255, 255, 0.08) !important;
-                        }
-                        .fi-topbar {
-                            background-color: rgba(24, 24, 24, 0.96) !important;
-                            border-color: rgba(255, 255, 255, 0.08) !important;
-                        }
-                    </style>
-                ')
+                    } catch (\Throwable) {
+                        // Fallback to defaults before migrations run.
+                    }
+
+                    return new HtmlString("
+                        <style>
+                            .fi-simple-layout,
+                            .fi-layout {
+                                background-color: {$primary} !important;
+                            }
+                            .fi-simple-main {
+                                background-color: {$surface} !important;
+                                border: 1px solid color-mix(in srgb, {$accent} 25%, transparent) !important;
+                            }
+                            .fi-sidebar {
+                                background-color: {$secondary} !important;
+                                border-color: rgba(255, 255, 255, 0.08) !important;
+                            }
+                            .fi-topbar {
+                                background-color: color-mix(in srgb, {$primary} 95%, transparent) !important;
+                                border-color: rgba(255, 255, 255, 0.08) !important;
+                            }
+                        </style>
+                    ");
+                }
             )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

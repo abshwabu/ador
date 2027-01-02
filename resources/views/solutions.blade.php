@@ -43,7 +43,7 @@
     </div>
 
     <!-- Global Supply Network 4 Pillars -->
-    <div style="margin-top: 0.9rem; background: #1e1e1e; color: #ffffff; padding: 0.7rem 0.55rem;">
+    <div style="margin-top: 0.9rem; background: var(--bg-dark); color: #ffffff; padding: 0.7rem 0.55rem;">
       <div style="text-align: center; margin-bottom: 0.45rem;">
         <div style="font-size: 0.14rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-champagne); margin-bottom: 0.1rem;">
           {{ $settings->network_kicker ?? 'Global Supply Network' }}

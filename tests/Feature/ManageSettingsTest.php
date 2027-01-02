@@ -29,6 +29,9 @@ class ManageSettingsTest extends TestCase
         $response->assertSuccessful();
         $response->assertSee('Homepage Settings');
         $response->assertSee('Brand');
+        $response->assertSee('Brand &amp; Page Theme Colors', false);
+        $response->assertSee('Primary Color (Dark Navy Base)');
+        $response->assertSee('Reset to Logo Defaults');
         $response->assertSee('Hero');
         $response->assertSee('About');
         $response->assertSee('Process');
@@ -65,6 +68,10 @@ class ManageSettingsTest extends TestCase
                 'products_heading' => 'COLLECTIONS',
                 'footer_cta_title' => 'BUILD YOUR DREAM HOME',
                 'social_instagram' => 'https://instagram.com/adorntrading',
+                'color_primary' => '#0a2540',
+                'color_secondary' => '#06182c',
+                'color_accent' => '#f59e0b',
+                'color_highlight' => '#e11d48',
             ])
             ->call('save')
             ->assertHasNoFormErrors();
@@ -82,6 +89,10 @@ class ManageSettingsTest extends TestCase
             'products_heading' => 'COLLECTIONS',
             'footer_cta_title' => 'BUILD YOUR DREAM HOME',
             'social_instagram' => 'https://instagram.com/adorntrading',
+            'color_primary' => '#0a2540',
+            'color_secondary' => '#06182c',
+            'color_accent' => '#f59e0b',
+            'color_highlight' => '#e11d48',
         ]);
     }
 }

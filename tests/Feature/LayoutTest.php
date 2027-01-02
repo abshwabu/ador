@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Project;
 use App\Models\Setting;
 use Database\Seeders\ContentSeeder;
 use Database\Seeders\ProjectSeeder;
@@ -67,5 +66,27 @@ class LayoutTest extends TestCase
         $response->assertSee('Adorn Trading PLC Worldwide');
         $response->assertSee('Design. Source. Deliver. Ethiopia');
         $response->assertSee('© 2026 Custom Adorn Copyright Line');
+    }
+
+    public function test_layout_renders_logo_default_and_custom_theme_colors(): void
+    {
+        $this->seed(SettingSeeder::class);
+
+        $defaultResponse = $this->get('/');
+        $defaultResponse->assertSuccessful();
+        $defaultResponse->assertSee('--bg-dark: #042641;', false);
+        $defaultResponse->assertSee('--bg-footer: #031b2e;', false);
+        $defaultResponse->assertSee('--gold-champagne: #f5a337;', false);
+        $defaultResponse->assertSee('--brand-highlight: #d22f49;', false);
+
+        Setting::first()->update([
+            'color_primary' => '#112233',
+            'color_accent' => '#ffaa00',
+        ]);
+
+        $customResponse = $this->get('/');
+        $customResponse->assertSuccessful();
+        $customResponse->assertSee('--bg-dark: #112233;', false);
+        $customResponse->assertSee('--gold-champagne: #ffaa00;', false);
     }
 }

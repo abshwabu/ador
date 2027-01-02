@@ -23,6 +23,9 @@ class SettingSeeder extends Seeder
                 'secondary_logo' => 'images/secondary-logo.png',
                 'favicon' => null,
 
+                // Theme Colors (Logo Dark Navy & Brand Signature Palette)
+                ...Setting::DEFAULT_COLORS,
+
                 // SEO
                 'meta_title' => 'Adorn Trading PLC | Design. Source. Deliver.',
                 'meta_description' => 'Adorn Trading PLC — Global wholesale furnishing, interior finishing, procurement and project support in Addis Ababa, Ethiopia.',

@@ -12,6 +12,22 @@ class Setting extends Model
     protected $guarded = [];
 
     /**
+     * Default Adorn logo-inspired dark navy, amber, coral, and crimson palette.
+     *
+     * @var array<string, string>
+     */
+    public const DEFAULT_COLORS = [
+        'color_primary' => '#042641',
+        'color_secondary' => '#031b2e',
+        'color_surface' => '#073357',
+        'color_accent' => '#f5a337',
+        'color_accent_secondary' => '#ed9c39',
+        'color_highlight' => '#d22f49',
+        'color_light_bg' => '#f6f7f9',
+        'color_light_text' => '#042641',
+    ];
+
+    /**
      * Get the singleton instance of Setting.
      */
     public static function instance(): self
@@ -22,6 +38,7 @@ class Setting extends Model
             'tagline' => 'Design. Source. Deliver.',
             'logo' => 'images/logo.png',
             'secondary_logo' => 'images/secondary-logo.png',
+            ...self::DEFAULT_COLORS,
             'meta_title' => 'Adorn Trading PLC | Design. Source. Deliver.',
             'meta_description' => 'Adorn Trading PLC — Global wholesale furnishing, interior finishing, procurement and project support in Addis Ababa, Ethiopia.',
             'hero_kicker' => 'Global Wholesale Furnishing',

@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Models\Setting;
 use Filament\Actions\Action;
+use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -87,6 +88,60 @@ class ManageSettings extends Page
                                         ->disk('public')
                                         ->directory('branding'),
                                 ]),
+
+                                Section::make('Brand & Page Theme Colors')
+                                    ->description('Configure the primary, secondary, accent, and text colors used across every page. Defaults match the Adorn Trading PLC logo (dark navy blue, amber, coral, and crimson rose).')
+                                    ->headerActions([
+                                        Action::make('resetThemeColors')
+                                            ->label('Reset to Logo Defaults')
+                                            ->icon('heroicon-o-arrow-path')
+                                            ->color('gray')
+                                            ->action(function (): void {
+                                                $this->data = array_merge($this->data ?? [], Setting::DEFAULT_COLORS);
+                                                $this->form->fill($this->data);
+
+                                                Notification::make()
+                                                    ->title('Theme colors reset to Adorn logo defaults. Click "Save Settings" to apply.')
+                                                    ->info()
+                                                    ->send();
+                                            }),
+                                    ])
+                                    ->schema([
+                                        Grid::make(2)->schema([
+                                            ColorPicker::make('color_primary')
+                                                ->label('Primary Color (Dark Navy Base)')
+                                                ->helperText('Main dark sections, navbar tint, and primary dark accents. Default: #042641')
+                                                ->default(Setting::DEFAULT_COLORS['color_primary']),
+                                            ColorPicker::make('color_secondary')
+                                                ->label('Secondary Color (Deep Navy Footer & Banners)')
+                                                ->helperText('Footer background, banner bases, and deep dark chrome. Default: #031b2e')
+                                                ->default(Setting::DEFAULT_COLORS['color_secondary']),
+                                            ColorPicker::make('color_surface')
+                                                ->label('Elevated Dark Surface (Mid Navy)')
+                                                ->helperText('Project intro band, dark cards, and modal surfaces. Default: #073357')
+                                                ->default(Setting::DEFAULT_COLORS['color_surface']),
+                                            ColorPicker::make('color_accent')
+                                                ->label('Primary Accent (Logo Radiant Amber)')
+                                                ->helperText('Nav hover, button fill slides, active dots, and footer contact highlights. Default: #f5a337')
+                                                ->default(Setting::DEFAULT_COLORS['color_accent']),
+                                            ColorPicker::make('color_accent_secondary')
+                                                ->label('Secondary Accent (Logo Sunset Coral)')
+                                                ->helperText('Subpage banner titles, active tab underlines, and ribbon starts. Default: #ed9c39')
+                                                ->default(Setting::DEFAULT_COLORS['color_accent_secondary']),
+                                            ColorPicker::make('color_highlight')
+                                                ->label('Logo Highlight Color (Crimson Rose)')
+                                                ->helperText('Gradient end on badges, floating quote button, and architectural accents. Default: #d22f49')
+                                                ->default(Setting::DEFAULT_COLORS['color_highlight']),
+                                            ColorPicker::make('color_light_bg')
+                                                ->label('Light Section Background')
+                                                ->helperText('Background for light editorial subpages and contact form. Default: #f6f7f9')
+                                                ->default(Setting::DEFAULT_COLORS['color_light_bg']),
+                                            ColorPicker::make('color_light_text')
+                                                ->label('Light Section Text Color')
+                                                ->helperText('Headings and primary ink on light subpages. Default: #042641')
+                                                ->default(Setting::DEFAULT_COLORS['color_light_text']),
+                                        ]),
+                                    ]),
                             ]),
 
                         Tab::make('Hero')
