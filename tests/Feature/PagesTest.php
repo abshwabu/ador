@@ -34,7 +34,7 @@ class PagesTest extends TestCase
 
         $searchResponse = $this->get(route('products.index', ['q' => 'Kitchen']));
         $searchResponse->assertSuccessful();
-        $searchResponse->assertSee('Search: &quot;Kitchen&quot;', false);
+        $searchResponse->assertSee('Search: "Kitchen"', false);
         $searchResponse->assertViewHas('products', function ($items): bool {
             return $items->count() === 1 && $items->first()->title === 'Kitchen Cabinets';
         });
@@ -43,6 +43,12 @@ class PagesTest extends TestCase
         $sortedResponse->assertSuccessful();
         $sortedResponse->assertViewHas('products', function ($items): bool {
             return $items->first()->title === 'Aluminium Windows & Doors';
+        });
+
+        $categoryResponse = $this->get(route('products.index', ['category' => 'Kitchens']));
+        $categoryResponse->assertSuccessful();
+        $categoryResponse->assertViewHas('products', function ($items): bool {
+            return $items->count() === 1 && $items->first()->title === 'Kitchen Cabinets';
         });
     }
 

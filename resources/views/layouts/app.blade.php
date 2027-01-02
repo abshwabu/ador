@@ -164,7 +164,7 @@
                 <div class="Navtab">
                   <dl>
                     <dd>
-                      <a href="{{ route('solutions.index') }}" data-preview="{{ asset('images/solutions.jpg') }}" data-caption="Whole-Home Solutions">
+                      <a href="{{ route('solutions.index') }}" data-preview="{{ $resolveImage($settings->solutions_bg_image, 'images/solutions.jpg') }}" data-caption="Whole-Home Solutions">
                         Whole-Home Solutions<i></i>
                       </a>
                       @if(($navServices ?? collect())->isNotEmpty())
@@ -196,7 +196,7 @@
                 </div>
                 <div class="Imgtab">
                   <div class="img-frame">
-                    <img src="{{ asset('images/solutions.jpg') }}" alt="Interior Solutions">
+                    <img src="{{ $resolveImage($settings->solutions_bg_image, 'images/solutions.jpg') }}" alt="Interior Solutions">
                   </div>
                   <div class="img-caption">Whole-Home Interior Solutions</div>
                 </div>

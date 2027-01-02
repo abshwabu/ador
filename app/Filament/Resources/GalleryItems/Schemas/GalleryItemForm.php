@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\GalleryItems\Schemas;
 
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
 
@@ -30,6 +30,7 @@ class GalleryItemForm
                     ->numeric()
                     ->default(0),
                 Toggle::make('is_active')
+                    ->default(true)
                     ->required(),
             ]);
     }

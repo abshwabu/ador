@@ -39,10 +39,13 @@
     <!-- Centered Editorial Heading -->
     <div class="product-editorial-head wow fadeInUp">
       <div style="font-size: 0.14rem; letter-spacing: 0.22em; color: var(--gold-warm); text-transform: uppercase; margin-bottom: 0.12rem;">
-        COLLECTION {{ $product->number_label ?? sprintf('%02d', $product->id) }}
+        {{ $product->category ? strtoupper($product->category) . ' · ' : '' }}COLLECTION {{ $product->number_label ?? sprintf('%02d', $product->id) }}
       </div>
       <h1 class="public-title2">{{ $product->title }}</h1>
       <p class="sub">{{ $product->description }}</p>
+      @if(!empty($product->details))
+        <p class="sub" style="margin-top: 0.16rem; font-size: 0.165rem; color: #444444;">{!! nl2br(e($product->details)) !!}</p>
+      @endif
     </div>
 
     <!-- Full-Width Hero Photograph -->

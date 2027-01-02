@@ -9,10 +9,10 @@
 @endphp
 
 <section class="column-banner shij-banner">
-  <img src="{{ $resolveImage($projects->first()?->cover_image ?? 'images/hero.jpg', 'images/hero.jpg') }}" alt="Portfolio & Projects">
+  <img src="{{ $resolveImage($settings->portfolio_bg_image ?: ($projects->first()?->cover_image ?? 'images/hero.jpg'), 'images/hero.jpg') }}" alt="Portfolio & Projects">
   <div class="txt">
-    <h1 class="en wow fadeInUp" data-wow-delay="0.1s">CRAFTED SPACES. PROVEN DELIVERY.</h1>
-    <div class="cn wow fadeInUp" data-wow-delay="0.25s">Featured Work &amp; Case Studies</div>
+    <h1 class="en wow fadeInUp" data-wow-delay="0.1s">{{ strtoupper($settings->portfolio_heading ?? 'CRAFTED SPACES. PROVEN DELIVERY.') }}</h1>
+    <div class="cn wow fadeInUp" data-wow-delay="0.25s">{{ $settings->portfolio_subtitle ?? 'Featured Work & Case Studies' }}</div>
     <div class="subtit wow fadeInUp" data-wow-delay="0.4s">{{ $settings->contact_address ?? 'Addis Ababa, Ethiopia' }}</div>
   </div>
 </section>

@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Filament\Pages\ManageSettings;
-use App\Models\Setting;
 use App\Models\User;
 use Database\Seeders\SettingSeeder;
 use Filament\Facades\Filament;
@@ -35,10 +34,14 @@ class ManageSettingsTest extends TestCase
         $response->assertSee('Process');
         $response->assertSee('Team');
         $response->assertSee('Quote/CTA');
+        $response->assertSee('Subpage Banners');
         $response->assertSee('Network & Partner');
         $response->assertSee('Contact');
         $response->assertSee('Footer');
         $response->assertSee('SEO');
+        $response->assertSee('Hero Slide 1 (Primary)');
+        $response->assertSee('Hero Slide 2');
+        $response->assertSee('Hero Slide 3');
     }
 
     public function test_can_save_settings_via_livewire(): void
@@ -58,6 +61,10 @@ class ManageSettingsTest extends TestCase
                 'about_check_1_text' => 'Custom description for checklist 1',
                 'solutions_partner_title' => 'Custom Partner Card Journey',
                 'network_card_1_title' => 'Addis HQ',
+                'portfolio_heading' => 'SIGNATURE PROJECTS',
+                'products_heading' => 'COLLECTIONS',
+                'footer_cta_title' => 'BUILD YOUR DREAM HOME',
+                'social_instagram' => 'https://instagram.com/adorntrading',
             ])
             ->call('save')
             ->assertHasNoFormErrors();
@@ -71,6 +78,10 @@ class ManageSettingsTest extends TestCase
             'about_check_1_text' => 'Custom description for checklist 1',
             'solutions_partner_title' => 'Custom Partner Card Journey',
             'network_card_1_title' => 'Addis HQ',
+            'portfolio_heading' => 'SIGNATURE PROJECTS',
+            'products_heading' => 'COLLECTIONS',
+            'footer_cta_title' => 'BUILD YOUR DREAM HOME',
+            'social_instagram' => 'https://instagram.com/adorntrading',
         ]);
     }
 }

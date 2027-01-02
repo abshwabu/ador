@@ -38,6 +38,8 @@ class SettingSeeder extends Seeder
                 'hero_secondary_button_text' => 'Request a Quote',
                 'hero_secondary_button_link' => '#contact',
                 'hero_image' => 'images/hero.jpg',
+                'hero_image_2' => 'images/gallery-1.jpg',
+                'hero_image_3' => 'images/gallery-2.jpg',
                 'hero_badge_title' => 'ADDIS ABABA · ETHIOPIA',
                 'hero_badge_text' => 'Interior finishing • Procurement • Project management',
                 'hero_card_1' => 'One-stop interior solutions',
@@ -102,7 +104,22 @@ class SettingSeeder extends Seeder
                 'contact_phone' => '+251 9… / +251 7…',
                 'contact_email' => 'info@adorntrading.com',
 
+                // Section & Subpage Banners
+                'solutions_bg_image' => 'images/solutions.jpg',
+                'team_bg_image' => 'images/gallery-1.jpg',
+                'network_bg_image' => 'images/products/tiles-surfaces.jpg',
+                'portfolio_heading' => 'FEATURED PROJECTS',
+                'portfolio_subtitle' => 'Start Your Complete Home Solution Journey',
+                'portfolio_bg_image' => 'images/gallery-2.jpg',
+                'showroom_bg_image' => 'images/gallery-3.jpg',
+                'products_heading' => 'PRODUCTS',
+                'products_subtitle' => 'Everything your project needs, coordinated in one place.',
+                'products_banner_image' => 'images/products/kitchen-cabinets.jpg',
+                'process_banner_image' => 'images/gallery-2.jpg',
+                'contact_banner_image' => 'images/hero.jpg',
+
                 // Footer
+                'footer_cta_title' => 'START YOUR WHOLE-HOME JOURNEY TODAY',
                 'footer_about' => 'Design. Source. Deliver. Premium interior finishing, procurement and project support for Ethiopia.',
                 'footer_copyright' => '© 2026 Adorn Trading PLC. All rights reserved.',
             ]

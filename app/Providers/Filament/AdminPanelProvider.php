@@ -10,13 +10,14 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -33,27 +34,27 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('2.75rem')
             ->favicon(asset('favicon.ico'))
             ->colors([
-                'primary' => Color::Amber,
-                'gray' => Color::hex('#042641'),
+                'primary' => Color::hex('#dfb78d'),
+                'gray' => Color::Zinc,
             ])
             ->renderHook(
-                \Filament\View\PanelsRenderHook::HEAD_END,
-                fn (): \Illuminate\Support\HtmlString => new \Illuminate\Support\HtmlString('
+                PanelsRenderHook::HEAD_END,
+                fn (): HtmlString => new HtmlString('
                     <style>
                         .fi-simple-layout,
                         .fi-layout {
-                            background-color: #042641 !important;
+                            background-color: #181818 !important;
                         }
                         .fi-simple-main {
-                            background-color: #073357 !important;
-                            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                            background-color: #222222 !important;
+                            border: 1px solid rgba(223, 183, 141, 0.2) !important;
                         }
                         .fi-sidebar {
-                            background-color: #031b2e !important;
+                            background-color: #141414 !important;
                             border-color: rgba(255, 255, 255, 0.08) !important;
                         }
                         .fi-topbar {
-                            background-color: rgba(4, 38, 65, 0.95) !important;
+                            background-color: rgba(24, 24, 24, 0.96) !important;
                             border-color: rgba(255, 255, 255, 0.08) !important;
                         }
                     </style>

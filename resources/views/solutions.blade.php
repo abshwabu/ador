@@ -5,7 +5,7 @@
 
 @section('content')
 <section class="column-banner">
-  <img src="{{ asset('images/solutions.jpg') }}" alt="Whole-Home Solutions">
+  <img src="{{ $resolveImage($settings->solutions_bg_image, 'images/solutions.jpg') }}" alt="Whole-Home Solutions">
   <div class="box">
     <h1 class="title wow fadeInUp" data-wow-delay="0.1s">WHOLE-HOME SOLUTIONS</h1>
     <p class="name wow fadeInUp" data-wow-delay="0.25s">{{ $settings->solutions_partner_title ?? 'One coordinated project journey.' }}</p>
@@ -72,7 +72,7 @@
       </div>
 
       <div class="public-more" style="margin-top: 0.45rem;">
-        <a href="{{ route('contact.index') }}">{{ $settings->solutions_partner_btn_text ?? 'Discuss Your Project' }}</a>
+        <a href="{{ $settings->solutions_partner_btn_link ?: route('contact.index') }}">{{ $settings->solutions_partner_btn_text ?? 'Discuss Your Project' }}</a>
       </div>
     </div>
   </div>

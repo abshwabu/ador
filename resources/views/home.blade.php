@@ -9,8 +9,12 @@
 @php
   $heroSlides = collect([
     $resolveImage($settings->hero_image, 'images/hero.jpg'),
-    $resolveImage($galleryItems->get(0)?->image ?? 'images/gallery-1.jpg', 'images/gallery-1.jpg'),
-    $resolveImage($galleryItems->get(1)?->image ?? 'images/gallery-2.jpg', 'images/gallery-2.jpg'),
+    $settings->hero_image_2
+      ? $resolveImage($settings->hero_image_2)
+      : $resolveImage($galleryItems->get(0)?->image ?? 'images/gallery-1.jpg', 'images/gallery-1.jpg'),
+    $settings->hero_image_3
+      ? $resolveImage($settings->hero_image_3)
+      : $resolveImage($galleryItems->get(1)?->image ?? 'images/gallery-2.jpg', 'images/gallery-2.jpg'),
   ])->filter()->unique()->values();
 
   $itemsToDisplay = $galleryItems->isNotEmpty() ? $galleryItems : collect([
@@ -148,10 +152,10 @@
 
             <div class="public-more-row ani3">
               <div class="public-more">
-                <a href="{{ route('products.index') }}">{{ $settings->hero_primary_button_text ?? 'Explore Products' }}</a>
+                <a href="{{ $settings->hero_primary_button_link ?: route('products.index') }}">{{ $settings->hero_primary_button_text ?? 'Explore Products' }}</a>
               </div>
               <div class="public-more">
-                <a href="#contact">{{ $settings->hero_secondary_button_text ?? 'Request a Quote' }}</a>
+                <a href="{{ $settings->hero_secondary_button_link ?: '#contact' }}">{{ $settings->hero_secondary_button_text ?? 'Request a Quote' }}</a>
               </div>
             </div>
 
@@ -216,7 +220,7 @@
          SECTION 3: Whole-Home Interior Solutions (.section3)
          ==================================================================== -->
     <section id="solutions" class="section fp-section section3 flexcenter">
-      <div class="ibox" style="background-image: url('{{ asset('images/solutions.jpg') }}');">
+      <div class="ibox" style="background-image: url('{{ $resolveImage($settings->solutions_bg_image, 'images/solutions.jpg') }}');">
         <h2 class="public-title ani1">{{ $settings->solutions_partner_title ?? 'One coordinated project journey.' }}</h2>
         <p class="public-text ani2">{{ $settings->solutions_partner_text ?? 'We support luxury private villas, real-estate developer mock-up apartments, boutique hotels and commercial offices with dedicated architectural consultation, material selection, and end-to-end execution.' }}</p>
 
@@ -242,7 +246,7 @@
          SECTION 4: Visual Inspiration Gallery & Leadership (.section4)
          ==================================================================== -->
     <section id="gallery" class="section fp-section section4 flexcenter">
-      <div class="ibox" style="background-image: url('{{ $resolveImage($itemsToDisplay->first()?->image ?? 'images/gallery-1.jpg', 'images/gallery-1.jpg') }}');">
+      <div class="ibox" style="background-image: url('{{ $resolveImage($settings->team_bg_image ?: ($itemsToDisplay->first()?->image ?? 'images/gallery-1.jpg'), 'images/gallery-1.jpg') }}');">
         <h2 class="public-title ani1">{{ $settings->team_heading ?? 'Local leadership with global execution.' }}</h2>
         <p class="public-text ani2">{{ $settings->team_intro ?? 'Combining on-the-ground Ethiopian project execution with direct international manufacturing partnerships.' }}</p>
 
@@ -314,7 +318,7 @@
          SECTION 5: Global Supply Network & Animated Counters (.section5)
          ==================================================================== -->
     <section id="about" class="section fp-section section5 flexcenter">
-      <div class="ibox" style="background-image: url('{{ asset('images/products/tiles-surfaces.jpg') }}');">
+      <div class="ibox" style="background-image: url('{{ $resolveImage($settings->network_bg_image, 'images/products/tiles-surfaces.jpg') }}');">
         <div class="name ani0">{{ $settings->network_kicker ?? 'Global Supply Network' }}</div>
         <h2 class="public-title ani1">{{ $settings->network_heading ?? 'Built around a local-to-global delivery model.' }}</h2>
         <p class="public-text ani2">{{ $settings->network_intro ?? ($settings->company_name . ' connects Ethiopian builders and developers with direct global manufacturing, securing factory-direct B2B pricing, dedicated account management, material sample kits, and end-to-end supply coordination.') }}</p>
@@ -350,10 +354,10 @@
          SECTION 6: Featured Projects 3x2 Full-Bleed Mosaic (.section6)
          ==================================================================== -->
     <section id="portfolio" class="section fp-section section6 flexcenter">
-      <div class="ibox" style="background-image: url('{{ asset('images/gallery-2.jpg') }}');">
+      <div class="ibox" style="background-image: url('{{ $resolveImage($settings->portfolio_bg_image, 'images/gallery-2.jpg') }}');">
         <div class="toptit">
-          <h2 class="public-title ani1">FEATURED PROJECTS</h2>
-          <p class="public-text ani2">Start Your Complete Home Solution Journey</p>
+          <h2 class="public-title ani1">{{ $settings->portfolio_heading ?? 'FEATURED PROJECTS' }}</h2>
+          <p class="public-text ani2">{{ $settings->portfolio_subtitle ?? 'Start Your Complete Home Solution Journey' }}</p>
         </div>
 
         <ul class="list">
@@ -420,7 +424,7 @@
          SECTION 8: Pre-Footer Showroom Banner + Consultation Form + Footer
          ==================================================================== -->
     <section id="showroom" class="section fp-section fp-auto-height">
-      <div class="section8" style="background-image: url('{{ $resolveImage($settings->hero_image, 'images/hero.jpg') }}');">
+      <div class="section8" style="background-image: url('{{ $resolveImage($settings->showroom_bg_image ?: $settings->hero_image, 'images/hero.jpg') }}');">
         <div class="w1600 flex">
           <div class="ani-left">
             <div style="font-size: 0.14rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-champagne); margin-bottom: 0.12rem;">
@@ -430,7 +434,7 @@
             <div class="sub">{{ $settings->quote_text ?? 'Our Addis Ababa showroom concept brings kitchens, wardrobes, tiles, sanitary ware, aluminium systems, lighting, furniture and material samples together with consultation and design support.' }}</div>
           </div>
           <div class="public-more ani-right">
-            <a href="{{ route('contact.index') }}">{{ $settings->quote_button_text ?? 'Plan a Showroom Visit' }}</a>
+            <a href="{{ $settings->quote_button_link ?: route('contact.index') }}">{{ $settings->quote_button_text ?? 'Plan a Showroom Visit' }}</a>
           </div>
         </div>
       </div>

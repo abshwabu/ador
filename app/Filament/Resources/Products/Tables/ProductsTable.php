@@ -20,12 +20,18 @@ class ProductsTable
                     ->disk('public')
                     ->circular(),
                 TextColumn::make('number_label')
+                    ->label('#')
                     ->searchable(),
                 TextColumn::make('title')
+                    ->searchable(),
+                TextColumn::make('category')
+                    ->badge()
                     ->searchable(),
                 TextColumn::make('sort_order')
                     ->numeric()
                     ->sortable(),
+                IconColumn::make('featured')
+                    ->boolean(),
                 IconColumn::make('is_active')
                     ->boolean(),
                 TextColumn::make('created_at')

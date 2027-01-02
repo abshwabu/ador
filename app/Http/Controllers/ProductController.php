@@ -15,13 +15,19 @@ class ProductController extends Controller
         $settings = Setting::instance();
         $search = trim((string) $request->query('q', ''));
         $sort = (string) $request->query('sort', 'order');
+        $activeCategory = trim((string) $request->query('category', ''));
 
         $query = Product::where('is_active', true);
+
+        if ($activeCategory !== '') {
+            $query->where('category', $activeCategory);
+        }
 
         if ($search !== '') {
             $query->where(function ($builder) use ($search): void {
                 $builder->where('title', 'like', '%'.$search.'%')
-                    ->orWhere('description', 'like', '%'.$search.'%');
+                    ->orWhere('description', 'like', '%'.$search.'%')
+                    ->orWhere('category', 'like', '%'.$search.'%');
             });
         }
 
@@ -33,8 +39,9 @@ class ProductController extends Controller
 
         $products = $query->get();
         $allProducts = Product::where('is_active', true)->orderBy('sort_order')->get();
+        $categories = $allProducts->pluck('category')->filter()->unique()->values();
 
-        return view('products.index', compact('settings', 'products', 'allProducts', 'search', 'sort'));
+        return view('products.index', compact('settings', 'products', 'allProducts', 'categories', 'activeCategory', 'search', 'sort'));
     }
 
     public function show(Product $product): View

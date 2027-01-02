@@ -5,7 +5,7 @@
 
 @section('content')
 <section class="column-banner">
-  <img src="{{ asset('images/gallery-3.jpg') }}" alt="Showroom & Design Hub">
+  <img src="{{ $resolveImage($settings->showroom_bg_image, 'images/gallery-3.jpg') }}" alt="Showroom & Design Hub">
   <div class="box">
     <h1 class="title wow fadeInUp" data-wow-delay="0.1s">{{ strtoupper($settings->quote_kicker ?? 'SHOWROOM & DESIGN HUB') }}</h1>
     <p class="name wow fadeInUp" data-wow-delay="0.25s">{{ $settings->quote_heading ?? 'Experience the materials before you build.' }}</p>
@@ -70,7 +70,7 @@
     </div>
 
     <div class="public-more dark-mode">
-      <a href="{{ route('contact.index') }}">{{ $settings->quote_button_text ?? 'Plan a Showroom Visit' }}</a>
+      <a href="{{ $settings->quote_button_link ?: route('contact.index') }}">{{ $settings->quote_button_text ?? 'Plan a Showroom Visit' }}</a>
     </div>
   </div>
 </section>

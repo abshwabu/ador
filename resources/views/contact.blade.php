@@ -5,7 +5,7 @@
 
 @section('content')
 <section class="column-banner compact">
-  <img src="{{ $resolveImage($settings->hero_image, 'images/hero.jpg') }}" alt="Contact {{ $settings->company_name }}">
+  <img src="{{ $resolveImage($settings->contact_banner_image ?: $settings->hero_image, 'images/hero.jpg') }}" alt="Contact {{ $settings->company_name }}">
   <div class="box">
     <h1 class="title wow fadeInUp" data-wow-delay="0.1s">CONTACT US</h1>
     <p class="name wow fadeInUp" data-wow-delay="0.25s">{{ $settings->contact_kicker ?? 'Start a Project' }} · {{ $settings->contact_address ?? 'Addis Ababa, Ethiopia' }}</p>

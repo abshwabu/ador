@@ -15,7 +15,7 @@
 @endphp
 
 <section class="column-banner">
-  <img src="{{ asset('images/gallery-2.jpg') }}" alt="How We Work">
+  <img src="{{ $resolveImage($settings->process_banner_image, 'images/gallery-2.jpg') }}" alt="How We Work">
   <div class="box">
     <h1 class="title wow fadeInUp" data-wow-delay="0.1s">{{ strtoupper($settings->process_kicker ?? 'HOW WE WORK') }}</h1>
     <p class="name wow fadeInUp" data-wow-delay="0.25s">{{ $settings->process_heading ?? 'A clear five-step workflow.' }}</p>
@@ -46,7 +46,9 @@
     <ul class="timeline-list">
       @foreach($processSteps as $step)
         @php
-          $stepImg = $fallbackImages[$loop->index % count($fallbackImages)];
+          $stepImg = $step->image
+            ? $resolveImage($step->image, $fallbackImages[$loop->index % count($fallbackImages)])
+            : $fallbackImages[$loop->index % count($fallbackImages)];
         @endphp
         <li class="wow {{ $loop->odd ? 'fadeInLeft' : 'fadeInRight' }}" data-wow-delay="{{ $loop->index * 0.1 }}s">
           <div class="item">

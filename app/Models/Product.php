@@ -15,6 +15,7 @@ class Product extends Model
     {
         return [
             'is_active' => 'boolean',
+            'featured' => 'boolean',
             'sort_order' => 'integer',
         ];
     }
